@@ -6,7 +6,7 @@
 # target at it. See SKILL.md and CHANGELOG.md.
 services:
   - type: web
-    name: marinexchange-api
+    name: harboursbackup-api
     runtime: python
     plan: starter
     rootDir: .
@@ -16,13 +16,13 @@ services:
     autoDeploy: true
     envVars:
       - key: ENVIRONMENT
-        value: production
+        value: staging
       - key: DEBUG
-        value: "false"
+        value: "true"
       - key: USE_COOKIE_AUTH
         value: "true"
       - key: AT_SANDBOX
-        value: "false"
+        value: "true"
       # Secrets supplied via Render dashboard (not committed):
       #   SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY,
       #   SUPABASE_JWT_SECRET, DATABASE_URL, RESEND_API_KEY, AT_USERNAME,
