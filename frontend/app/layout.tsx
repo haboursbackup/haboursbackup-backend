@@ -1,0 +1,52 @@
+import type { Metadata, Viewport } from 'next'
+import { Inter } from 'next/font/google'
+import './globals.css'
+import { AuthProvider } from '@/lib/auth'
+import { PageLoaderProvider } from '@/components/page-loader'
+import { SWRProvider } from '@/lib/swr-config'
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+export const metadata: Metadata = {
+  title: 'Harbours360 — Africa\'s Maritime & Industrial Asset Marketplace',
+  description: 'Africa\'s premier B2B marketplace for high-value maritime and industrial assets. Buy and sell verified vessels, offshore equipment, and industrial machinery with confidence.',
+  generator: 'Harbours360',
+  keywords: ['maritime', 'industrial assets', 'B2B marketplace', 'Africa', 'vessels', 'offshore equipment'],
+  icons: {
+    icon: [
+      { url: '/logo-icon.png', type: 'image/png' },
+      { url: '/favicon.ico',   sizes: 'any' },
+    ],
+    apple: '/logo-icon.png',
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#0F2A44',
+  width: 'device-width',
+  initialScale: 1,
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="en" className={inter.variable}>
+      <body className="font-sans antialiased">
+        <SWRProvider>
+          <AuthProvider>
+            <PageLoaderProvider>
+              {children}
+            </PageLoaderProvider>
+          </AuthProvider>
+        </SWRProvider>
+      </body>
+    </html>
+  )
+}

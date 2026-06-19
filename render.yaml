@@ -1,0 +1,32 @@
+# Render service definition — committed so the deploy entrypoint is
+# version-controlled rather than dashboard-configured.
+#
+# CANONICAL TREE: the root `app/` directory. The legacy `backend/app/` tree is
+# kept temporarily for reference; do NOT point Render or any other deploy
+# target at it. See SKILL.md and CHANGELOG.md.
+services:
+  - type: web
+    name: marinexchange-api
+    runtime: python
+    plan: starter
+    rootDir: .
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: USE_COOKIE_AUTH
+        value: "true"
+      - key: AT_SANDBOX
+        value: "false"
+      # Secrets supplied via Render dashboard (not committed):
+      #   SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY,
+      #   SUPABASE_JWT_SECRET, DATABASE_URL, RESEND_API_KEY, AT_USERNAME,
+      #   AT_API_KEY, AT_SENDER_ID, AT_VOICE_NUMBER, AT_WEBHOOK_URL,
+      #   AT_WEBHOOK_SECRET, SENTRY_DSN, CLOUDFLARE_TUNNEL_SECRET,
+      #   ALLOWED_ORIGINS, FRONTEND_URL, COOKIE_DOMAIN, ADMIN_EMAIL.
+      # ADMIN_BOOTSTRAP_SECRET should be set once, used, then removed.
